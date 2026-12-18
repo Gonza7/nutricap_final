@@ -16,6 +16,7 @@ import { fmt, num } from './src/utiles'
 import { ALIMENTOS_BASE } from './src/datos/alimentosBase'
 import { csvAAlimentos, csvAHistorial } from './src/respaldo/respaldo'
 import { fuentes, tema } from './src/tema'
+import BotonCuenta from './src/acceso/BotonCuenta'
 import Cabra from './src/pantallas/Cabra'
 import Racion from './src/pantallas/Racion'
 import Alimentos from './src/pantallas/Alimentos'
@@ -333,13 +334,17 @@ export default function App () {
             <Image source={require('./assets/logo-nombre.png')} style={styles.logoNombre} resizeMode="contain" />
           </View>
           {/* El selector de módulo solo aparece donde cambia algo: Animal, Ración y Resultados */}
-          {['cabra', 'racion', 'resultados'].includes(pestana) ? (
-            <Opciones
-              opciones={{ tambo: 'Tambo', carne: 'Carne' }}
-              valor={modulo}
-              onChange={setModulo}
-            />
-          ) : null}
+          {/* A la derecha: el selector de módulo (solo en Animal, Ración y Resultados) y la cuenta */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            {['cabra', 'racion', 'resultados'].includes(pestana) ? (
+              <Opciones
+                opciones={{ tambo: 'Tambo', carne: 'Carne' }}
+                valor={modulo}
+                onChange={setModulo}
+              />
+            ) : null}
+            <BotonCuenta />
+          </View>
         </View>
 
         {/* Resumen del balance, en todas las pestañas menos Resultados (ahí ya está completo).

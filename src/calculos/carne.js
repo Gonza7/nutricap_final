@@ -9,7 +9,7 @@
  * Las 4 hojas usan las mismas fórmulas; solo cambian algunos coeficientes según
  * la edad y el sexo. Por eso están todos juntos en la tabla COEFICIENTES.
  *
- * Los aportes de la ración se calculan igual que en tambo (misma función).
+ * Los aportes de la dieta se calculan igual que en tambo (misma función).
  */
 const { aportesRacion, coma } = require('./tambo');
 
@@ -131,7 +131,7 @@ if (typeof module !== 'undefined') {
       console.log(`${bien ? 'OK ' : 'DIF'} ${hoja.padEnd(32)} PB ${r.pb.toFixed(2)} g · EM ${r.em.toFixed(3)} Mcal · Ca ${r.ca.toFixed(2)} g · P ${r.p.toFixed(2)} g`);
     }
 
-    // Ración de prueba (recría hembra 30 kg, 100 g/día) con alimentos del Excel
+    // Dieta de prueba (recría hembra 30 kg, 100 g/día) con alimentos del Excel
     const alimento = (nombre, ms, pb, em, ca, p, fdn) => ({ nombre, ms, pb, em, ca, p, fdn });
     const r = calcularCarne(
       { etapa: 'recria', sexo: 'hembra', pv: 30, gdpv: 0.1 },
@@ -148,9 +148,9 @@ if (typeof module !== 'undefined') {
     for (const [n, v, e] of manual) {
       const bien = Math.abs(v - e) < 1e-3;
       ok = ok && bien;
-      console.log(`${bien ? 'OK ' : 'DIF'} ración de prueba: ${n.padEnd(11)} ${v.toFixed(4)} (esperado ${e})`);
+      console.log(`${bien ? 'OK ' : 'DIF'} dieta de prueba: ${n.padEnd(11)} ${v.toFixed(4)} (esperado ${e})`);
     }
-    console.log('\nAlertas de la ración de prueba:', r.alertas);
+    console.log('\nAlertas de la dieta de prueba:', r.alertas);
     console.log(ok ? '\nTodo coincide con el Excel.' : '\nHay diferencias con el Excel.');
   }
 }

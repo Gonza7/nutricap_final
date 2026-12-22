@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriCap: formulador de dietas para cabras</title>
+  <meta name="description" content="NutriCap: capacitación, asesoramiento y un formulador de dietas para cabras de tambo y de carne, en el celular o la computadora.">
+  <meta name="theme-color" content="#1f3b2a">
+  <link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Encabezado: logo, menú y acceso a la app -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="./" aria-label="NutriCap, inicio">
+        <img src="img/emblema.svg" alt="">
+        <span>
+          <span class="nombre">NutriCap</span>
+          <span class="lema">Alimentación con mirada sustentable</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a class="opcional" href="#formulador">Formulador</a>
+        <a class="opcional" href="#cursos">Cursos</a>
+        <a class="opcional" href="#manual">Manual</a>
+        <a class="opcional" href="#contacto">Contacto</a>
+        <a class="boton chico" href="app/">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="portada">
+      <div class="contenedor">
+        <div>
+          <h1>Dietas para cabras, formuladas en el celular</h1>
+          <p class="bajada">
+            NutriCap es un espacio de capacitación y asesoramiento en nutrición caprina.
+            Con el formulador cargás tus animales y tus alimentos y ves al instante
+            si la dieta cubre lo que necesitan.
+          </p>
+          <div class="acciones">
+            <a class="boton" href="app/">Abrir el formulador</a>
+            <a class="boton secundario" href="#acceso">Cómo acceder</a>
+          </div>
+          <p class="nota">Si hiciste uno de nuestros cursos, el acceso al formulador es gratis.</p>
+        </div>
+
+        <!-- Muestra del formulador (los números son de un ejemplo de cabra lechera) -->
+        <figure class="celular" aria-label="Ejemplo del balance de una dieta en el formulador">
+          <p class="titulo-app">Balance de la dieta</p>
+          <p class="ayuda-app">Cabra de 50 kg, 2,5 L de leche por día</p>
+          <div class="barra">
+            <div class="arriba"><span class="nombre">Proteína bruta</span><span class="pct falta">84 %</span></div>
+            <div class="pista"><span class="bg-falta" style="width:56%"></span></div>
+            <div class="abajo"><span class="detalle">Aporta 212 de 251 g</span><span class="estado falta">Faltan 39 g</span></div>
+          </div>
+          <div class="barra">
+            <div class="arriba"><span class="nombre">Energía metabolizable</span><span class="pct falta">89 %</span></div>
+            <div class="pista"><span class="bg-falta" style="width:59%"></span></div>
+            <div class="abajo"><span class="detalle">Aporta 4,56 de 5,14 Mcal</span><span class="estado falta">Faltan 0,57 Mcal</span></div>
+          </div>
+          <div class="barra">
+            <div class="arriba"><span class="nombre">Calcio</span><span class="pct sobra">116 %</span></div>
+            <div class="pista"><span class="bg-sobra" style="width:77%"></span></div>
+            <div class="abajo"><span class="detalle">Aporta 12,2 de 10,5 g</span><span class="estado sobra">Sobran 1,7 g</span></div>
+          </div>
+          <div class="barra">
+            <div class="arriba"><span class="nombre">Fósforo</span><span class="pct sobra">131 %</span></div>
+            <div class="pista"><span class="bg-sobra" style="width:87%"></span></div>
+            <div class="abajo"><span class="detalle">Aporta 8,1 de 6,2 g</span><span class="estado sobra">Sobran 1,9 g</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- El formulador -->
+    <section class="seccion" id="formulador">
+      <div class="contenedor">
+        <h2>Formulador de dietas</h2>
+        <p class="intro">
+          Una herramienta práctica para armar dietas con los alimentos que tenés en el campo.
+          Funciona en el celular y en la computadora.
+        </p>
+        <ul class="puntos">
+          <li><b>Tambo y carne</b><span>Cabras lecheras, con gestación y cambio de peso, y cabritos desde el nacimiento hasta la recría.</span></li>
+          <li><b>Requerimientos y balance</b><span>Proteína, energía, calcio, fósforo y fibra: cuánto necesita el animal y cuánto aporta la dieta.</span></li>
+          <li><b>Más de 150 alimentos cargados</b><span>Forrajes, silajes, granos y balanceados, y podés sumar los tuyos con su precio.</span></li>
+          <li><b>Costo de la dieta</b><span>Cuánto cuesta alimentar a cada animal por día.</span></li>
+          <li><b>Historial y PDF</b><span>Guardá tus cálculos y descargalos en PDF para compartirlos.</span></li>
+          <li><b>Funciona sin señal</b><span>Una vez que entraste, podés usarlo en el campo aunque no haya internet.</span></li>
+        </ul>
+
+        <!-- Cómo acceder: es una secuencia, por eso los pasos van numerados -->
+        <h3 class="grupo" id="acceso" style="margin-top:48px">Cómo acceder</h3>
+        <ol class="pasos">
+          <li><b>Entrá con tu email</b><span>Te llega un código por mail para ingresar. No hace falta contraseña.</span></li>
+          <li><b>Si hiciste el curso</b><span>El acceso es gratis: usá el código que te dimos o pedinos que carguemos tu email.</span></li>
+          <li><b>Si no lo hiciste</b><span>Activás el acceso con una suscripción anual. <a href="#contacto">Consultanos por precios</a>.</span></li>
+        </ol>
+        <div class="acciones" style="margin-top:32px">
+          <a class="boton" href="app/">Abrir el formulador</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cursos y asesoramiento -->
+    <section class="seccion" id="cursos">
+      <div class="contenedor">
+        <h2>Capacitación y asesoramiento</h2>
+        <p class="intro">Cursos para producir con criterio y un acompañamiento a medida de tu sistema.</p>
+        <div class="columnas">
+          <div>
+            <p class="grupo">Cursos</p>
+            <div class="item" style="margin-bottom:20px">
+              <h3>Nutrición caprina</h3>
+              <p>Una manera práctica de formular dietas.</p>
+            </div>
+            <div class="item">
+              <h3>Crianza artificial de cabritos</h3>
+              <p>Repensando su rol en modelos sustentables.</p>
+            </div>
+          </div>
+          <div>
+            <p class="grupo">Asesoramiento</p>
+            <div class="item">
+              <h3>Formulación de dietas personalizadas</h3>
+              <p>Dietas según los requerimientos de tus animales y los alimentos que tenés.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual -->
+    <section class="seccion" id="manual">
+      <div class="contenedor">
+        <h2>Manual práctico</h2>
+        <div class="manual">
+          <div>
+            <span class="etiqueta">Próximamente</span>
+            <h3>Producción caprina doble propósito</h3>
+            <p>Carne y leche: una guía práctica para el manejo del rodeo. Se compra aparte del formulador.</p>
+          </div>
+          <a class="boton secundario" href="manual/">Ver el manual</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor">
+        <h2>Contacto</h2>
+        <p class="destacado">Consultá por precios y promociones.</p>
+        <div class="contacto">
+          <a href="https://wa.me/5492223505059?text=Hola%2C%20quiero%20consultar%20por%20NutriCap" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>
+            <span><small>WhatsApp / Teléfono</small><strong>2223 505059</strong></span>
+          </a>
+          <a href="mailto:iaroa@yahoo.com.ar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+            <span><small>Correo</small><strong>iaroa@yahoo.com.ar</strong></span>
+          </a>
+          <a href="https://www.instagram.com/rubenarias_ing.agr/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            <span><small>Instagram</small><strong>@rubenarias_ing.agr</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span>NutriCap. Alimentación con mirada sustentable.</span>
+      <a href="app/">Entrar al formulador</a>
+    </div>
+  </footer>
+
+</body>
+</html>

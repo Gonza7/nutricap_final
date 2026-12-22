@@ -25,7 +25,8 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "sitio": "node -e \"require('fs').rmSync('dist-sitio',{recursive:true,force:true})\" && expo export --platform web --output-dir dist-sitio/app && node -e \"require('fs').cpSync('sitio','dist-sitio',{recursive:true})\""
   },
   "private": true,
   "devDependencies": {

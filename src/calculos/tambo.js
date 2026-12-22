@@ -10,7 +10,7 @@
  *   VERDE OSCURO → requerimientos en lactancia
  *   VERDE CLARO  → requerimientos en último tercio de gestación (UTG)
  *   FUCSIA       → datos nutricionales de los alimentos (tabla editable)
- *   ROSA         → aportes totales de la ración
+ *   ROSA         → aportes totales de la dieta
  *   CELESTE      → balances (aporte − requerimiento)
  *   ROJO         → no se usa (lípidos %, EE, FDN efectiva)
  *
@@ -100,7 +100,7 @@ function requerimientosLactancia(a, msTotalRacion) {
   const emRecuperacion  = 10.51 * gananciaPV;                         // [N7] EM extra para recuperar peso (gananciaPV en kg/día)
   const emTotalAjustado = emTotal - emMovilizacion + emRecuperacion;  // [K7]
 
-  // --- Minerales (g/día). Dependen de la MS total de la ración [D41].
+  // --- Minerales (g/día). Dependen de la MS total de la dieta [D41].
   const ca = ((0.623 * msTotalRacion) + 0.228) / 0.45 + (1.4 * litros) / 0.45;  // [O7]
   const p  = (0.081 + (0.88 * msTotalRacion) / 0.65) + (1 * litros) / 0.65;    // [P7] tal cual la planilla (confirmado: el 0,081 no se divide por 0,65)
 
@@ -163,7 +163,7 @@ function prediccionesConsumo(a) {
 }
 
 // ============================================================================
-// Aportes por alimento (FUCSIA) y totales de la ración (ROSA)
+// Aportes por alimento (FUCSIA) y totales de la dieta (ROSA)
 // racion = [{ alimento: <objeto de la tabla>, kgTalCual: número }, ...]
 // ============================================================================
 function aportesRacion(racion) {

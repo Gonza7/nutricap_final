@@ -28,7 +28,7 @@ import Opciones from './src/componentes/Opciones'
 import { MODULOS, moduloDe } from './src/modulos'
 
 // Nombres con los que se guardan los datos en el dispositivo
-const CLAVE = 'nutricap:tambo'                 // datos de la cabra y ración del día
+const CLAVE = 'nutricap:tambo'                 // datos de la cabra y dieta del día
 const CLAVE_ALIMENTOS = 'nutricap:alimentos'   // biblioteca de alimentos (no se borra con "Empezar de cero")
 const CLAVE_HISTORIAL = 'nutricap:historial'   // cálculos guardados (tampoco se borra con "Empezar de cero")
 const CLAVE_PRECIOS = 'nutricap:precios'       // precios que pone el usuario a los alimentos predeterminados
@@ -60,7 +60,7 @@ const DATOS_CARNE_INICIALES = {
 // icono: nombre del ícono de Ionicons (https://icons.expo.fyi). La pestaña activa usa el relleno.
 const PESTANAS = [
   { id: 'cabra', texto: 'Animal', icono: 'paw' },
-  { id: 'racion', texto: 'Ración', icono: 'nutrition' },
+  { id: 'racion', texto: 'Dieta', icono: 'nutrition' },
   { id: 'alimentos', texto: 'Alimentos', icono: 'leaf' },
   { id: 'resultados', texto: 'Resultados', icono: 'bar-chart' },
   { id: 'historial', texto: 'Historial', icono: 'time' },
@@ -73,7 +73,7 @@ export default function App () {
   const [datosCarne, setDatosCarne] = useState(DATOS_CARNE_INICIALES)  // cabrito o recría
   const [biblioteca, setBiblioteca] = useState([]) // alimentos propios del usuario
   const [precios, setPrecios] = useState({})       // precio de cada alimento predeterminado: { id: '350' }
-  const [raciones, setRaciones] = useState({ tambo: [], carne: [] })   // una ración por módulo: [{ id, kg }]
+  const [raciones, setRaciones] = useState({ tambo: [], carne: [] })   // una dieta por módulo: [{ id, kg }]
   const [historial, setHistorial] = useState([])   // cálculos guardados, el más nuevo primero
   const [cargado, setCargado] = useState(false)    // ¿ya se leyó lo guardado?
   const [confirmarBorrado, setConfirmarBorrado] = useState(false)
@@ -112,9 +112,9 @@ export default function App () {
         if (tambo.raciones) {
           setRaciones({ tambo: [], carne: [], ...tambo.raciones })
         } else if (tambo.racion) {
-          setRaciones({ tambo: tambo.racion, carne: [] })   // versión anterior: una sola ración, de tambo
+          setRaciones({ tambo: tambo.racion, carne: [] })   // versión anterior: una sola dieta, de tambo
         } else if (tambo.alimentos) {
-          // versión más vieja: todos los alimentos estaban en la ración, con sus kg en `kg`
+          // versión más vieja: todos los alimentos estaban en la dieta, con sus kg en `kg`
           setRaciones({ tambo: tambo.alimentos.map(a => ({ id: a.id, kg: (tambo.kg && tambo.kg[a.id]) || '' })), carne: [] })
         }
       })
@@ -150,7 +150,7 @@ export default function App () {
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
   const cambiarCarne = (campo, valor) => setDatosCarne({ ...datosCarne, [campo]: valor })
 
-  // La ración del módulo que se está usando
+  // La dieta del módulo que se está usando
   const racion = raciones[modulo]
   const setRacion = nueva => setRaciones({ ...raciones, [modulo]: nueva })
 
@@ -164,7 +164,7 @@ export default function App () {
   }
   const borrarAlimento = id => {
     setBiblioteca(biblioteca.filter(x => x.id !== id))
-    // si estaba en alguna ración (de tambo o de carne), también sale
+    // si estaba en alguna dieta (de tambo o de carne), también sale
     setRaciones({ tambo: raciones.tambo.filter(x => x.id !== id), carne: raciones.carne.filter(x => x.id !== id) })
   }
 
@@ -175,9 +175,9 @@ export default function App () {
     ...ALIMENTOS_BASE.map(a => ({ ...a, precio: num(precios[a.id]) })),
     ...biblioteca,
   ]
-  const enRacion = new Set(racion.map(item => item.id))   // para saber rápido si un alimento está en la ración
+  const enRacion = new Set(racion.map(item => item.id))   // para saber rápido si un alimento está en la dieta
 
-  // Ración del día
+  // Dieta del día
   const agregarARacion = id => {
     if (enRacion.has(id)) return   // ya está
     setRacion([...racion, { id, kg: '' }])
@@ -192,7 +192,7 @@ export default function App () {
       setTimeout(() => setConfirmarBorrado(false), 4000)   // si no confirma en 4 s, se cancela
       return
     }
-    // Solo el animal y la ración del módulo actual; alimentos, precios e historial quedan
+    // Solo el animal y la dieta del módulo actual; alimentos, precios e historial quedan
     if (modulo === 'tambo') setDatos(DATOS_INICIALES)
     else setDatosCarne(DATOS_CARNE_INICIALES)
     setRacion([])
@@ -215,7 +215,7 @@ export default function App () {
   }
 
   // 4. Cálculos
-  // Arma la ración con los datos completos de cada alimento, como la espera tambo.js
+  // Arma la dieta con los datos completos de cada alimento, como la espera tambo.js
   const racionCalculo = racion
     .map(item => ({ alimento: todos.find(a => a.id === item.id), kgTalCual: num(item.kg) }))
     .filter(x => x.alimento)   // por si se borró un alimento
@@ -297,9 +297,9 @@ export default function App () {
     return r.resumen
   }
 
-  // Vuelve a poner en la calculadora los datos y la ración de un cálculo guardado
+  // Vuelve a poner en la calculadora los datos y la dieta de un cálculo guardado
   const cargarDelHistorial = h => {
-    // Si algún alimento propio de esa ración ya no está, lo vuelve a agregar
+    // Si algún alimento propio de esa dieta ya no está, lo vuelve a agregar
     const faltan = h.racion
       .map(x => x.alimento)
       .filter(a => !a.predeterminado && !biblioteca.some(b => b.id === a.id))
@@ -333,8 +333,8 @@ export default function App () {
             <Image source={require('./assets/logo-emblema.png')} style={styles.logoEmblema} resizeMode="contain" />
             <Image source={require('./assets/logo-nombre.png')} style={styles.logoNombre} resizeMode="contain" />
           </View>
-          {/* El selector de módulo solo aparece donde cambia algo: Animal, Ración y Resultados */}
-          {/* A la derecha: el selector de módulo (solo en Animal, Ración y Resultados) y la cuenta */}
+          {/* El selector de módulo solo aparece donde cambia algo: Animal, Dieta y Resultados */}
+          {/* A la derecha: el selector de módulo (solo en Animal, Dieta y Resultados) y la cuenta */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             {['cabra', 'racion', 'resultados'].includes(pestana) ? (
               <Opciones
@@ -354,7 +354,7 @@ export default function App () {
             onPress={() => setPestana('resultados')}
             style={styles.resumen}
             accessibilityRole="button"
-            accessibilityLabel="Balance de la ración. Tocá para ver los resultados."
+            accessibilityLabel="Balance de la dieta. Tocá para ver los resultados."
           >
             <ItemResumen etiqueta="PB" valor={r.balances.pbG} decimales={0} unidad="g" />
             <ItemResumen etiqueta="EM" valor={r.balances.emMcal} decimales={2} unidad="Mcal" />

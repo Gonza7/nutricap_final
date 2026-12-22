@@ -35,8 +35,8 @@ export default function ResultadosCarne({ r, pesoCargado, irAAnimal, guardarEnHi
       {hayRacion ? (
         <View>
           {/* 1. Balance */}
-          <Titulo nota="Cuánto cubre la ración de lo que necesita el animal. La rayita marca el 100 %.">
-            Balance de la ración
+          <Titulo nota="Cuánto cubre la dieta de lo que necesita el animal. La rayita marca el 100 %.">
+            Balance de la dieta
           </Titulo>
           <BarraBalance nombre="Proteína bruta" unidad="g" requerido={req.pb} aporte={totales.pbG} balance={bal.pbG} />
           <BarraBalance nombre="Energía metabolizable" unidad="Mcal" requerido={req.em} aporte={totales.emMcal} balance={bal.emMcal} decimales={2} />
@@ -68,15 +68,15 @@ export default function ResultadosCarne({ r, pesoCargado, irAAnimal, guardarEnHi
             ]}
           />
 
-          {/* 4. Aportes: lo que da la ración, para comparar con los requerimientos de abajo */}
-          <Titulo>Aportes de la ración</Titulo>
+          {/* 4. Aportes: lo que da la dieta, para comparar con los requerimientos de abajo */}
+          <Titulo>Aportes de la dieta</Titulo>
           <Aportes totales={totales} />
         </View>
       ) : (
         <View>
-          <Titulo>Balance de la ración</Titulo>
+          <Titulo>Balance de la dieta</Titulo>
           <Text style={{ fontFamily: fuentes.regular, fontSize: 16, color: tema.suave }}>
-            Cargá los kg de algún alimento en la pestaña Ración para ver el balance.
+            Cargá los kg de algún alimento en la pestaña Dieta para ver el balance.
           </Text>
         </View>
       )}

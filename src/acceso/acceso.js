@@ -27,7 +27,12 @@ export async function consultarAcceso(usuarioId) {
   // Con señal débil la consulta puede quedar colgada: se corta a los 8 segundos
   const corte = new AbortController()
   const reloj = setTimeout(() => corte.abort(), ESPERA_MAXIMA)
-  const { data, error } = await supabase.from('accesos').select('motivo, vence').abortSignal(corte.signal)
+  // Solo cuentan los accesos a la APP (el manual se compra aparte)
+  const { data, error } = await supabase
+    .from('accesos')
+    .select('motivo, vence')
+    .eq('producto', 'app')
+    .abortSignal(corte.signal)
   clearTimeout(reloj)
 
   if (!error) {

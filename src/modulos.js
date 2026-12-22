@@ -3,8 +3,8 @@
 import { fmt } from './utiles'
 
 export const MODULOS = {
-  tambo: { titulo: 'Tambo', subtitulo: 'Cabras lecheras', tituloPdf: 'Ración para cabra lechera' },
-  carne: { titulo: 'Carne', subtitulo: 'Cabritos y recría', tituloPdf: 'Ración para producción de carne' },
+  tambo: { titulo: 'Tambo', subtitulo: 'Cabras lecheras', tituloPdf: 'Dieta para cabra lechera' },
+  carne: { titulo: 'Carne', subtitulo: 'Cabritos y recría', tituloPdf: 'Dieta para producción de carne' },
 }
 
 export const ETAPAS = { lactante: 'Nacimiento a 90 días', recria: '90 días a 18 meses' }

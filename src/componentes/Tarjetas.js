@@ -1,5 +1,5 @@
 // Bloque de "tarjetas": un título y varios números grandes, cada uno en su cajita.
-// Se usa para los requerimientos (azul), los aportes de la ración (verde) y los indicadores (violeta).
+// Se usa para los requerimientos (azul), los aportes de la dieta (verde) y los indicadores (violeta).
 //
 // items: [{ etiqueta: 'PB', valor: '251', unidad: 'g/día', alerta: false, ok: false }, ...]
 //   alerta: true pinta esa cajita de rojo (por ejemplo, Ca/P por debajo de 2)

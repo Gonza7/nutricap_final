@@ -6,7 +6,7 @@ export const mayuscula = t => (t ? t.charAt(0).toUpperCase() + t.slice(1) : '')
 // Grupo, forma y momento juntos: 'silaje · picado fino · grano pastoso'
 export const detalleAlimento = a => [a.grupo, a.forma, a.momento].filter(Boolean).join(' · ')
 
-// Nombre para mostrar en la ración y el historial: 'Maiz (silaje · picado fino · grano pastoso)'
+// Nombre para mostrar en la dieta y el historial: 'Maiz (silaje · picado fino · grano pastoso)'
 export const nombreAlimento = a => {
   const detalle = detalleAlimento(a)
   return detalle ? `${mayuscula(a.nombre)} (${detalle})` : mayuscula(a.nombre)

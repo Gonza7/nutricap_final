@@ -76,7 +76,7 @@ export default function Cabra({ datos, cambiar, empezarDeCero, confirmarBorrado 
         </Text>
       </Pressable>
       <Text style={estilos.nota}>
-        Deja los datos de la cabra en 0 y vacía la ración. Tus alimentos no se borran.
+        Deja los datos de la cabra en 0 y vacía la dieta. Tus alimentos no se borran.
       </Text>
     </View>
   )

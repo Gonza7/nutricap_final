@@ -22,7 +22,7 @@ export default function Historial({ historial, cargarDelHistorial, borrarDelHist
   const [exportando, setExportando] = useState(false)   // ventana para elegir qué cálculos exportar
 
   const pdf = h => conAviso(setAviso, async () => {
-    await guardarPdf(nombreConFecha(`racion-${h.nombre || 'sin-nombre'}`, 'pdf'), htmlCalculo(h))
+    await guardarPdf(nombreConFecha(`dieta-${h.nombre || 'sin-nombre'}`, 'pdf'), htmlCalculo(h))
     return null
   })
 
@@ -50,7 +50,7 @@ export default function Historial({ historial, cargarDelHistorial, borrarDelHist
     {
       texto: 'Descargar PDF',
       onPress: async lista => {
-        await guardarPdf(nombreConFecha('raciones', 'pdf'), htmlCalculos(elegidos(lista)))
+        await guardarPdf(nombreConFecha('dietas', 'pdf'), htmlCalculos(elegidos(lista)))
         return null
       },
     },
@@ -108,7 +108,7 @@ export default function Historial({ historial, cargarDelHistorial, borrarDelHist
         <Text style={estilos.seccion}>Historial</Text>
         {botones}
         <Text style={styles.vacio}>
-          Todavía no guardaste cálculos. Armá una ración y tocá "Guardar en el historial" en la pestaña Resultados.
+          Todavía no guardaste cálculos. Armá una dieta y tocá "Guardar en el historial" en la pestaña Resultados.
         </Text>
       </View>
     )
@@ -154,7 +154,7 @@ export default function Historial({ historial, cargarDelHistorial, borrarDelHist
 
             {abierto === h.id ? (
               <View style={{ marginTop: 8 }}>
-                <Text style={styles.subtitulo}>Ración</Text>
+                <Text style={styles.subtitulo}>Dieta</Text>
                 {h.racion.map(x => (
                   <View key={x.alimento.id} style={styles.renglon}>
                     <Text style={styles.renglonNombre}>{nombreAlimento(x.alimento)}</Text>
@@ -171,7 +171,7 @@ export default function Historial({ historial, cargarDelHistorial, borrarDelHist
                     {h.alertas.map(a => <Text key={a} style={estilos.alerta}>{a}</Text>)}
                   </View>
                 ) : (
-                  <Text style={[estilos.ok, { marginTop: 8 }]}>La ración cubría los requerimientos.</Text>
+                  <Text style={[estilos.ok, { marginTop: 8 }]}>La dieta cubría los requerimientos.</Text>
                 )}
               </View>
             ) : null}

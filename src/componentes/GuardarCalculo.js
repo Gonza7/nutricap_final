@@ -22,7 +22,7 @@ export default function GuardarCalculo({ guardarEnHistorial, armarEntrada, ejemp
 
   // PDF del cálculo que está en pantalla (no hace falta guardarlo antes en el historial)
   const pdf = () => conAviso(setAviso, async () => {
-    await guardarPdf(nombreConFecha(`racion-${nombre.trim() || 'sin-nombre'}`, 'pdf'), htmlCalculo(armarEntrada(nombre)))
+    await guardarPdf(nombreConFecha(`dieta-${nombre.trim() || 'sin-nombre'}`, 'pdf'), htmlCalculo(armarEntrada(nombre)))
     return null
   })
 

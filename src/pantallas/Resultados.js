@@ -21,8 +21,8 @@ export default function Resultados({ r, pesoCargado, irAAnimal, guardarEnHistori
       {hayRacion ? (
         <View>
           {/* 1. Balance: lo primero que se mira */}
-          <Titulo nota="Cuánto cubre la ración de lo que necesita la cabra. La rayita marca el 100 %.">
-            Balance de la ración
+          <Titulo nota="Cuánto cubre la dieta de lo que necesita la cabra. La rayita marca el 100 %.">
+            Balance de la dieta
           </Titulo>
           <BarraBalance nombre="Proteína bruta" unidad="g" requerido={req.pbTotal} aporte={totales.pbG} balance={bal.pbG} />
           <BarraBalance nombre="Energía metabolizable" unidad="Mcal" requerido={req.emTotalAjustado} aporte={totales.emMcal} balance={bal.emMcal} decimales={2} />
@@ -48,15 +48,15 @@ export default function Resultados({ r, pesoCargado, irAAnimal, guardarEnHistori
             ]}
           />
 
-          {/* 4. Aportes: lo que da la ración, para comparar con los requerimientos de abajo */}
-          <Titulo>Aportes de la ración</Titulo>
+          {/* 4. Aportes: lo que da la dieta, para comparar con los requerimientos de abajo */}
+          <Titulo>Aportes de la dieta</Titulo>
           <Aportes totales={totales} />
         </View>
       ) : (
         <View>
-          <Titulo>Balance de la ración</Titulo>
+          <Titulo>Balance de la dieta</Titulo>
           <Text style={{ fontFamily: fuentes.regular, fontSize: 16, color: tema.suave }}>
-            Cargá los kg de algún alimento en la pestaña Ración para ver el balance.
+            Cargá los kg de algún alimento en la pestaña Dieta para ver el balance.
           </Text>
         </View>
       )}
@@ -88,7 +88,7 @@ export default function Resultados({ r, pesoCargado, irAAnimal, guardarEnHistori
         <GuardarCalculo
           guardarEnHistorial={guardarEnHistorial}
           armarEntrada={armarEntrada}
-          ejemploNombre="Lote 1, Cabra Juana, Ración de invierno"
+          ejemploNombre="Lote 1, Cabra Juana, Dieta de invierno"
         />
       ) : null}
     </View>

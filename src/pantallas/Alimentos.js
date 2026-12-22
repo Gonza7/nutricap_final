@@ -119,8 +119,8 @@ export default function Alimentos({
   return (
     <View>
       <Text style={styles.destino}>
-        Agregando a la ración de: <Text style={{ fontFamily: fuentes.semi, color: tema.tinta }}>{nombreModulo}</Text>.
-        Se cambia en Animal, Ración o Resultados.
+        Agregando a la dieta de: <Text style={{ fontFamily: fuentes.semi, color: tema.tinta }}>{nombreModulo}</Text>.
+        Se cambia en Animal, Dieta o Resultados.
       </Text>
 
       <View style={{ alignSelf: 'flex-start', marginTop: 12, marginBottom: 12 }}>
@@ -154,7 +154,7 @@ export default function Alimentos({
           ? `0 de ${todos.length} alimentos`
           : `${desde + 1}–${desde + visibles.length} de ${filtrados.length} alimentos`}
       </Text>
-      <Text style={styles.ayuda}>Tocá un alimento para ver su ficha. ✓ = está en la ración.</Text>
+      <Text style={styles.ayuda}>Tocá un alimento para ver su ficha. ✓ = está en la dieta.</Text>
       {filtrados.length === 0 ? (
         <Text style={styles.ayuda}>No hay alimentos que coincidan con la búsqueda.</Text>
       ) : (
@@ -211,20 +211,20 @@ export default function Alimentos({
                       />
                       {elegido.ms <= 0 ? (
                         <Text style={[estilos.alerta, { marginTop: 8 }]}>
-                          Este alimento no tiene dato de materia seca: no aporta nada a la ración.
+                          Este alimento no tiene dato de materia seca: no aporta nada a la dieta.
                         </Text>
                       ) : null}
 
                       <View style={{ height: 16 }} />
                       {enRacion.has(elegido.id) ? (
                         <Boton
-                          titulo={`Sacar de la ración de ${nombreModulo.toLowerCase()}`}
+                          titulo={`Sacar de la dieta de ${nombreModulo.toLowerCase()}`}
                           onPress={() => sacarDeRacion(elegido.id)}
                           secundario
                         />
                       ) : (
                         <Boton
-                          titulo={`Agregar a la ración de ${nombreModulo.toLowerCase()}`}
+                          titulo={`Agregar a la dieta de ${nombreModulo.toLowerCase()}`}
                           onPress={() => { agregarARacion(elegido.id); cerrarFicha() }}
                         />
                       )}

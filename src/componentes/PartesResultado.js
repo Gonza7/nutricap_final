@@ -29,7 +29,7 @@ export function Cifras({ items }) {
   )
 }
 
-// Aportes de la ración (los totales que calcula aportesRacion). Lo usan Ración y Resultados.
+// Aportes de la dieta (los totales que calcula aportesRacion). Lo usan Dieta y Resultados.
 export function Aportes({ totales }) {
   return (
     <Cifras
@@ -49,7 +49,7 @@ export function Aportes({ totales }) {
 // Lista de cosas para corregir. Si no hay, un mensaje en verde.
 export function Alertas({ alertas }) {
   if (alertas.length === 0) {
-    return <Text style={styles.todoBien}>La ración cubre los requerimientos.</Text>
+    return <Text style={styles.todoBien}>La dieta cubre los requerimientos.</Text>
   }
   return (
     <View style={{ gap: 8 }}>

@@ -33,7 +33,7 @@ const COLUMNAS = [
 
 const fondo = i => (i % 2 === 0 ? tema.fondo : '#f8f9f7')   // filas alternadas para leer mejor
 
-// Nombre con el ✓ si está en la ración y la marca "propio"
+// Nombre con el ✓ si está en la dieta y la marca "propio"
 function Nombre({ a, enRacion }) {
   return (
     <Text style={styles.nombre} numberOfLines={1}>

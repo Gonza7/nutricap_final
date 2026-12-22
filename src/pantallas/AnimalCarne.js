@@ -29,7 +29,7 @@ export default function AnimalCarne({ datos, cambiar, empezarDeCero, confirmarBo
         </Text>
       </Pressable>
       <Text style={estilos.nota}>
-        Deja los datos del animal en 0 y vacía la ración de carne. Tus alimentos no se borran.
+        Deja los datos del animal en 0 y vacía la dieta de carne. Tus alimentos no se borran.
       </Text>
     </View>
   )

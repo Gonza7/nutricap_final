@@ -38,6 +38,9 @@
           "backgroundColor": "#FFFFFF"
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/app"
+    }
   }
 }

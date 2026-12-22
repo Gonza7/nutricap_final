@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual práctico | NutriCap</title>
+  <meta name="description" content="Manual práctico de producción caprina doble propósito (carne y leche).">
+  <meta name="theme-color" content="#1f3b2a">
+  <link rel="icon" href="../img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="../" aria-label="NutriCap, inicio">
+        <img src="../img/emblema.svg" alt="">
+        <span>
+          <span class="nombre">NutriCap</span>
+          <span class="lema">Alimentación con mirada sustentable</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a class="opcional" href="../">Inicio</a>
+        <a class="boton chico" href="../app/">Formulador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-manual">
+    <div class="contenedor">
+      <h1>Manual práctico: producción caprina doble propósito</h1>
+      <p>Carne y leche: una guía práctica para el manejo del rodeo. El manual se compra aparte del formulador.</p>
+
+      <!-- Acá aparece el ingreso, la compra o el botón para abrir el manual (lo arma manual.js) -->
+      <section id="acceso-manual" aria-live="polite">
+        <noscript><p>Para ver el manual hace falta tener JavaScript activado en el navegador.</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span>NutriCap. Alimentación con mirada sustentable.</span>
+      <a href="../">Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script type="module" src="manual.js"></script>
+</body>
+</html>

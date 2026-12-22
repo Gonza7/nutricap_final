@@ -1,4 +1,4 @@
-// Pestaña "Ración": qué alimentos come el animal y cuántos kg.
+// Pestaña "Dieta": qué alimentos come el animal y cuántos kg.
 // Los alimentos se pueden buscar y sumar acá mismo, sin ir a la pestaña Alimentos.
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
@@ -15,12 +15,12 @@ export default function Racion({ racion, todos, cambiarKg, agregarARacion, sacar
   const [busqueda, setBusqueda] = useState('')
   const [buscando, setBuscando] = useState(false)   // para marcar el borde del buscador
 
-  // Cada elemento de la ración con los datos completos de su alimento
+  // Cada elemento de la dieta con los datos completos de su alimento
   const enRacion = racion
     .map(item => ({ ...item, alimento: todos.find(a => a.id === item.id) }))
     .filter(item => item.alimento)   // por si el alimento se borró
 
-  // Buscador: alimentos que coinciden con todas las palabras y que todavía no están en la ración
+  // Buscador: alimentos que coinciden con todas las palabras y que todavía no están en la dieta
   const palabras = sinAcentos(busqueda).split(' ').filter(Boolean)
   const coinciden = palabras.length === 0 ? [] : todos.filter(a => {
     if (racion.some(item => item.id === a.id)) return false
@@ -36,10 +36,10 @@ export default function Racion({ racion, todos, cambiarKg, agregarARacion, sacar
 
   return (
     <View>
-      {/* 1. Alimentos de la ración, con sus kg */}
-      <Titulo nota="Kilos tal cual por animal y por día.">Ración</Titulo>
+      {/* 1. Alimentos de la dieta, con sus kg */}
+      <Titulo nota="Kilos tal cual por animal y por día.">Dieta</Titulo>
       {enRacion.length === 0 ? (
-        <Text style={styles.texto}>La ración está vacía. Buscá un alimento abajo para sumarlo.</Text>
+        <Text style={styles.texto}>La dieta está vacía. Buscá un alimento abajo para sumarlo.</Text>
       ) : null}
       {/* En la compu, hasta 3 alimentos por fila */}
       <Grilla maxColumnas={3}>
@@ -58,7 +58,7 @@ export default function Racion({ racion, todos, cambiarKg, agregarARacion, sacar
       {/* 2. Aportes, justo debajo, para ver al momento cómo cambian */}
       {totales.msKg > 0 ? (
         <View>
-          <Titulo>Aportes de la ración</Titulo>
+          <Titulo>Aportes de la dieta</Titulo>
           <Aportes totales={totales} />
         </View>
       ) : null}
@@ -76,7 +76,7 @@ export default function Racion({ racion, todos, cambiarKg, agregarARacion, sacar
       />
 
       {palabras.length > 0 && resultados.length === 0 ? (
-        <Text style={styles.ayuda}>No hay alimentos que coincidan (o ya están en la ración).</Text>
+        <Text style={styles.ayuda}>No hay alimentos que coincidan (o ya están en la dieta).</Text>
       ) : null}
 
       {resultados.length > 0 ? (

@@ -1,4 +1,4 @@
-// Una fila del balance: cuánto cubre la ración de lo que necesita el animal, con una barra.
+// Una fila del balance: cuánto cubre la dieta de lo que necesita el animal, con una barra.
 //
 //   Proteína bruta                 65 %
 //   [██████████████░░░░░░░░|░░░░░░░░]     ← la rayita marca el 100 %

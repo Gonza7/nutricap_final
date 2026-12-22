@@ -1,4 +1,4 @@
-// Arma el HTML de los PDF: un cálculo de ración y la tabla de alimentos.
+// Arma el HTML de los PDF: un cálculo de dieta y la tabla de alimentos.
 // Usa los mismos colores y la misma letra que la app (sale de tema.js).
 import { estadoBalance, fmt, mayuscula, nombreAlimento } from '../utiles'
 import { ETAPAS, MODULOS, SEXOS, filasBalance, moduloDe } from '../modulos'
@@ -100,7 +100,7 @@ function barra(f) {
   </div>`
 }
 
-// ---------- Cálculo de ración (actual o del historial) ----------
+// ---------- Cálculo de dieta (actual o del historial) ----------
 function cuerpoCalculo(h) {
   const d = h.datos
   const n = x => Number(String(x).replace(',', '.')) || 0
@@ -124,7 +124,7 @@ function cuerpoCalculo(h) {
   if (!carne && n(d.ganancia) > 0) datos.push(['Ganancia de peso', fmt(n(d.ganancia), 2), 'kg/día'])
   if (!carne && n(d.dias) > 0) datos.push(['Gestación', `${esc(d.crias)} cría(s) de ${esc(d.pnac)} kg`, `día ${esc(d.dias)}`])
 
-  // Ración con totales
+  // Dieta con totales
   let tot = { kg: 0, ms: 0, pb: 0, em: 0, costo: 0 }
   const filasRacion = h.racion.map(({ alimento: a, kg }) => {
     const k = n(kg), ms = k * a.ms, pb = ms * a.pb * 1000, em = ms * a.em, costo = k * (a.precio || 0)
@@ -158,13 +158,13 @@ function cuerpoCalculo(h) {
       <div class="grilla">${datos.map(([e, v, u]) => celda(e, v, u)).join('')}</div>
     </div>
 
-    <h2>Balance de la ración</h2>
-    <p class="sub" style="margin:0 0 2px">Cuánto cubre la ración de lo que necesita el animal. La rayita marca el 100 %.</p>
+    <h2>Balance de la dieta</h2>
+    <p class="sub" style="margin:0 0 2px">Cuánto cubre la dieta de lo que necesita el animal. La rayita marca el 100 %.</p>
     ${filasBalance(h).map(barra).join('')}
 
     <div class="junto">
       <h2>Para revisar</h2>
-      ${h.alertas.length ? h.alertas.map(a => `<div class="alerta">${esc(a)}</div>`).join('') : '<p class="ok">La ración cubre los requerimientos.</p>'}
+      ${h.alertas.length ? h.alertas.map(a => `<div class="alerta">${esc(a)}</div>`).join('') : '<p class="ok">La dieta cubre los requerimientos.</p>'}
     </div>
 
     <div class="junto">
@@ -176,7 +176,7 @@ function cuerpoCalculo(h) {
     </div>
     </div>
 
-    <h2>Ración diaria</h2>
+    <h2>Dieta diaria</h2>
     <table>
       <tr><th>Alimento</th><th class="n">kg tal cual</th><th class="n">kg MS</th><th class="n">PB g</th><th class="n">EM Mcal</th><th class="n">Costo</th></tr>
       ${filasRacion}
@@ -189,10 +189,10 @@ function cuerpoCalculo(h) {
 }
 
 // Un cálculo
-export const htmlCalculo = h => pagina(`Ración ${h.nombre || ''}`.trim(), cuerpoCalculo(h))
+export const htmlCalculo = h => pagina(`Dieta ${h.nombre || ''}`.trim(), cuerpoCalculo(h))
 
 // Varios cálculos en un solo PDF, cada uno en su hoja
-export const htmlCalculos = lista => pagina('Raciones', lista.map(cuerpoCalculo).join(''))
+export const htmlCalculos = lista => pagina('Dietas', lista.map(cuerpoCalculo).join(''))
 
 // ---------- Tabla de alimentos ----------
 export function htmlAlimentos(lista, descripcion) {
